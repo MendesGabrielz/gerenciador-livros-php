@@ -1,0 +1,47 @@
+Sistema de Gestão de Livros com Autenticação
+Este projeto consiste num sistema de gestão de acervo literário desenvolvido para fins de estudo e prática de PHP com MySQL. O objetivo principal foi a implementação de um CRUD completo e um sistema de autenticação funcional e seguro.
+
+Funcionalidades
+
+• Sistema de Login e Registro: Registo de utilizadores com criptografia de palavra-passe utilizando password_hash.
+• Gestão de Acervo (CRUD): Inserção, consulta, edição e remoção de livros no banco de dados.
+• Filtro de Busca: Pesquisa dinâmica por título através de parâmetros.
+• Ordenação: Listagem de dados com opção de ordenação crescente e decrescente.
+• Segurança: Utilização de Prepared Statements (PDO) para proteção contra SQL Injection.
+
+ Tecnologias Utilizadas
+
+• PHP 8.x (Lógica de negócio, Sessões e Autenticação)
+• MySQL (Base de dados relacional)
+• PDO (Interface de conexão segura com a base de dados)
+• HTML5 e CSS3 (Estrutura e estilização da interface)
+
+ Configuração do Banco de Dados
+
+Para rodar este projeto localmente, siga os passos abaixo no seu MySQL (ou phpMyAdmin):
+
+1. Crie um banco de dados chamado: `Exemplo`
+2. Execute o comando SQL abaixo para criar as tabelas necessárias:
+
+```sql
+-- Estrutura para a tabela de usuários
+
+CREATE TABLE IF NOT EXISTS `usuarios` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `login` VARCHAR(100) NOT NULL UNIQUE,
+  `senha` VARCHAR(255) NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+);
+
+-- Estrutura para a tabela de livros
+
+CREATE TABLE IF NOT EXISTS `LIVROS` (
+  `id_livro` INT AUTO_INCREMENT PRIMARY KEY,
+  `nome_livro` VARCHAR(255) NOT NULL,
+  `data` DATE NOT NULL
+);
+
+Qualquer dúvida sempre leia os comentarios no código fonte para entender melhor a lógica implementada. Boa sorte e bons estudos!
+
+By: Mendesz & Fiuza

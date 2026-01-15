@@ -1,0 +1,85 @@
+:root {
+    --verde: #4CAF50;
+    --verde-hover: #81C784;
+    --fundo-dark: #121417; 
+    --card-dark: #1c1f24;
+    --texto-principal: #ffffff;
+    --texto-secundario: #a0a0a0;
+}
+
+body {
+    margin: 0px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--fundo-dark); /* Aplicado o fundo dark */
+    color: var(--texto-principal);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-container {
+    background-color: var(--card-dark); /* Usando a cor de card do root */
+    padding: 40px;
+    width: 350px; /* Levemente mais largo para conforto visual */
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+    text-align: center;
+    border-top: 4px solid var(--verde); /* Detalhe visual da marca */
+}
+
+.login-container h1 {
+    color: var(--texto-principal);
+    margin-bottom: 25px;
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espaçamento automático entre inputs e botão */
+}
+
+.login-container input {
+    padding: 14px;
+    border-radius: 6px;
+    border: 1px solid #2d343c; /* Borda sutil para definir o campo */
+    background-color: #252a31; /* Fundo do input levemente mais claro que o card */
+    color: var(--texto-principal);
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.login-container input:focus {
+    border-color: var(--verde); /* Brilha no verde ao clicar */
+}
+
+.login-container input::placeholder {
+    color: var(--texto-secundario);
+}
+
+.login-container button {
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--verde); /* Cor da marca */
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.login-container button:hover {
+    background-color: var(--verde-hover);
+    transform: translateY(-2px); /* Efeito de levante em vez de apenas escala */
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+.login-container button:active {
+    transform: translateY(0);
+}
